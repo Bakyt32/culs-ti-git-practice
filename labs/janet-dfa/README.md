@@ -1,20 +1,33 @@
-# Git basics: Syncing your fork to the original repo
-Before we start, be sure to update your branch, to sync with the original one, using these commands
-```
+# Git basics: Syncing your fork with the original repo
+
+Your fork is `origin`: you push your work there. The original repository is `upstream`: you pull new labs and assignments from it, but never push to it.
+
+Once, in your fork's working copy, add the original as `upstream`:
+
+```sh
 git remote add upstream https://github.com/pepe/culs-ti-git-practice.git
-git fetch upstream
+git remote -v
+```
+
+Expect `origin` pointing at your fork and `upstream` pointing at `pepe/culs-ti-git-practice`. You only do this once: running it again fails with `remote upstream already exists`.
+
+Then, at the start of every class:
+
+```sh
 git checkout main
-git merge upstream/main
+git pull --no-rebase --no-edit upstream main
 git push origin main
 ```
 
-All of this is a bit of a pain to type every class, so I suggest setting up an alias, so that you don't have to use so many commands. A good example of an alias like this, could be
+`git pull` fetches the new commits from the original repository and merges them into your `main`. `--no-rebase` merges instead of rewriting commits you have already pushed, and `--no-edit` keeps the default merge message instead of opening an editor. `git push origin main` then updates your fork on GitHub.
 
-```
-git config --global alias.sync "!git checkout main && git fetch upstream && git merge upstream/main && git push origin main"
+That is a lot to type every class, so set up an alias once:
+
+```sh
+git config --global alias.sync '!git checkout main && git pull --no-rebase --no-edit upstream main && git push origin main'
 ```
 
-With this example, from now on, all you need to update your repo is the custom command git sync
+Keep the single quotes: inside double quotes, Git Bash and zsh replace `!git` with your previous Git command. In Windows `cmd`, use double quotes instead. From then on, `git sync` updates both your working copy and your fork.
 
 # Janet basics: a two-state DFA
 [Be sure to check the official Janet documentation](https://janet-lang.org/docs/index.html)
