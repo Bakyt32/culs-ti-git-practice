@@ -1,5 +1,4 @@
 # Run from the repository root: janet labs/janet-dfa/parity.janet
-# Reference solution.
 
 (def start :even)
 (def transitions
