@@ -40,7 +40,7 @@
       false)))
 
 (defn complete?
-  "True when dfa has a transition for every state and every symbol of its alphabet."
+  "True when `dfa` has a transition for every state and every symbol of its alphabet."
   [dfa]
   (var is-complete true)
 
@@ -55,7 +55,7 @@
   (if is-complete true false))
 
 (defn state-count
-  "The number of states of dfa."
+  "The number of states of `dfa`."
   [dfa]
   (length (get dfa :states)))
 
