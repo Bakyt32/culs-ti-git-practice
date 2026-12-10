@@ -1,18 +1,10 @@
 # Task 1: deterministic finite automata.
-# Self-check: run from assignments/automata-peg with:
-# janet dfa/test.janet
+# Self-check from assignments/automata-peg: janet dfa/test.janet
 #
-# A DFA is represented by a table containing:
-# :states       - all states
-# :alphabet     - allowed input symbols
-# :start        - initial state
-# :accepting    - table of accepting states
-# :transitions  - table of state-to-transition-row mappings
-#
-# Janet iterates over strings byte by byte. The transition keys below are
-# ASCII byte values: a = 97, b = 98, 0 = 48 and 1 = 49.
+# Choose your own representation of a DFA. The tests only call the three
+# functions below and read the four example automata by name.
 
-# Return true if byte belongs to the DFA alphabet.
+# Helper function: check whether a byte belongs to the alphabet.
 (defn- alphabet-contains? [alphabet byte]
   (var found false)
   (each symbol alphabet
@@ -20,10 +12,11 @@
       (set found true)))
   found)
 
-# Read the input and check whether the final state is accepting.
 (defn accepts?
-  "Returns true if dfa accepts input, otherwise false.
-   A byte outside the alphabet or a missing transition rejects."
+  ```
+  True when `dfa` accepts the string `input`, false otherwise. A byte
+  outside the alphabet, or a missing transition, rejects: never an error.
+  ```
   [dfa input]
   (var state (get dfa :start))
   (var rejected false)
@@ -46,9 +39,8 @@
       true
       false)))
 
-# Check that every state has a transition for every alphabet symbol.
 (defn complete?
-  "Returns true if dfa has every required transition."
+  "True when dfa has a transition for every state and every symbol of its alphabet."
   [dfa]
   (var is-complete true)
 
@@ -62,16 +54,12 @@
 
   (if is-complete true false))
 
-# Return the number of states.
 (defn state-count
-  "Returns the number of states in dfa."
+  "The number of states of dfa."
   [dfa]
   (length (get dfa :states)))
 
-
-# AUTOMATON 1: even number of a's, over {a, b}.
-# Reading a changes parity; reading b keeps the current state.
-
+# Even number of `a`s, over {a, b}. Minimal and complete.
 (def even-as
   {:states [:even :odd]
    :alphabet "ab"
@@ -81,10 +69,7 @@
    {:even {97 :odd 98 :even}
     :odd  {97 :even 98 :odd}}})
 
-
-# AUTOMATON 2: binary numbers divisible by 3, over {0, 1}.
-# The states represent remainders 0, 1 and 2 modulo 3.
-
+# Binary numbers divisible by 3, over {0, 1}. Minimal and complete.
 (def div-by-3
   {:states [:r0 :r1 :r2]
    :alphabet "01"
@@ -95,9 +80,7 @@
     :r1 {48 :r2 49 :r0}
     :r2 {48 :r1 49 :r2}}})
 
-
-# AUTOMATON 3: words that end with "ab".
-
+# Words that end with `ab`, over {a, b}. Minimal and complete.
 (def ends-with-ab
   {:states [:start :seen-a :seen-ab]
    :alphabet "ab"
@@ -108,10 +91,7 @@
     :seen-a  {97 :seen-a 98 :seen-ab}
     :seen-ab {97 :seen-a 98 :start}}})
 
-
-# AUTOMATON 4: exactly the word "ab".
-# The dead state is omitted, so this DFA is incomplete.
-
+# Exactly the word `ab`, over {a, b}, with no dead state, so this DFA is incomplete.
 (def exactly-ab
   {:states [:start :seen-a :seen-ab]
    :alphabet "ab"
